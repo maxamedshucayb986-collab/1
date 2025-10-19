@@ -1,33 +1,28 @@
+// App.jsx
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Header from "./Alwax/Header";
+import Home from "./Pages/Home";
+import Menu from "./Pages/Menu";
+import About from "./Pages/About";
+import Book from "./Pages/Book";
+import Contact from "./Pages/Contact";
 
-import News from "./News"
-import Saacid from "./Saacid"
-import Uual from "../Uual"
+export default function App() {
+  return (
+    <Router>
+      <div className="bg-white text-gray-900 font-sans">
+        <Header />
 
-
-  const Data =[
-    {
-      id :1,
-      Image :"https://i.pinimg.com/736x/6a/48/43/6a4843339613fc9816bf81434ea9a99e.jpg",
-      name :"muuse",
-      time :"2hr",
-      desc : "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Commodi maiores, illum esse earum impedit exercitationem.",
-      ImagePost :"https://i.pinimg.com/736x/85/aa/5f/85aa5fc5d5b8364ba8e54e53e1b86a42.jpg",
-      like : 1,
-      Comment :5,
-      share :9,
-    },
-  ]
-  
-  
-  function App () {
-    return(
-      <div className="flex justify-between">
-        <Uual />
-        <Saacid Data={Data}/>
-        <News />
+        <main className="pt-20">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/menu" element={<Menu />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/book" element={<Book />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
       </div>
-    )
-  }
-
-
-  export default App
+    </Router>
+  );
+}
