@@ -1,28 +1,27 @@
-// App.jsx
+import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Header from "./Alwax/Header";
+import Header from "./Rise/Header.jsx";
 import Home from "./Pages/Home";
-import Menu from "./Pages/Menu";
 import About from "./Pages/About";
-import Book from "./Pages/Book";
+import Courses from "./Pages/Courses";
 import Contact from "./Pages/Contact";
+import Register from "./Pages/Register";
 
-export default function App() {
+function App() {
   return (
     <Router>
-      <div className="bg-white text-gray-900 font-sans">
+      <div className="font-sans bg-gray-50 min-h-screen">
         <Header />
-
-        <main className="pt-20">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/book" element={<Book />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
       </div>
     </Router>
   );
 }
+
+export default App;
